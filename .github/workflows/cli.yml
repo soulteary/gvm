@@ -1,0 +1,32 @@
+name: Offline CLI checks
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the test harness in an isolated directory
+        run: |
+          export GEM_HOME="$RUNNER_TEMP/test-gems"
+          gem install tf -v 0.4.6 --no-document
+      - name: Exercise the local CLI without installing Go or changing profiles
+        run: |
+          export GEM_HOME="$RUNNER_TEMP/test-gems"
+          export PATH="$GEM_HOME/bin:$PATH"
+          export HOME="$RUNNER_TEMP/test-home"
+          export GVM_ROOT="$RUNNER_TEMP/test-gvm"
+          mkdir -p "$HOME" "$GVM_ROOT"
+          git archive HEAD | tar -x -C "$GVM_ROOT"
+          cd "$GVM_ROOT"
+          source scripts/gvm-default
+          tf --text tests/gvm_comment_test.sh tests/gvm_version_comment_test.sh tests/gvm_list_comment_test.sh

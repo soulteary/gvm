@@ -1,3 +1,3 @@
 source 'https://rubygems.org'
 
-gem 'tf', '>=0.4.1'
+gem 'tf', '>=0.4.6'

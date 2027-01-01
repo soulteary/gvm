@@ -1,6 +1,5 @@
 language: c
 os: [linux, osx]
-osx_image: mavericks
 env:
   global:
   - SRC_REPO=$TRAVIS_BUILD_DIR
@@ -8,5 +7,5 @@ env:
   - GVM_NO_UPDATE_PROFILE=1
 before_install:
 - binscripts/gvm-installer $TRAVIS_COMMIT $TRAVIS_BUILD_DIR/tmp
-install: gem install tf -v '>=0.4.1'
+install: gem install tf -v '>=0.4.6'
 script: source $TRAVIS_BUILD_DIR/tmp/gvm/scripts/gvm; rake default scenario
